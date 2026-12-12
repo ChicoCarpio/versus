@@ -14,7 +14,7 @@ Versión en el sitio: **Versus Phone V3** (unos 2 MB). El archivo del modelo no 
 Tasa de error por carácter del OCR del sitio (Versus Phone V3 con Librarius Phone V4), en 40 páginas escaneadas reales de Wikisource: 5,76 % en las páginas originales (con las versiones anteriores, 5,99 %). El texto impreso sobre una foto bajó de 25,48 % a 15,65 %.
 
 ## Dependencia de Librarius
-Versus usa el alfabeto, la red y el código de líneas de PDF de Librarius (su repositorio público) (`alfabeto.py`, `modelo.py`, `pdf_lineas.py`, `licencias.py`, `metadatos_modelo.py` y `corpus/comun.py`): se coloca dentro de la carpeta `ia/` de Librarius, como `ia/versus/`. Las rutas de los datos se leen de variables de entorno (`LIBRARIUS_DATOS`, `FOTOS_OBJETOS`). Los nombres D y EL del código son los de los entrenamientos internos; las versiones publicadas llevan nombre con V.
+Versus usa el alfabeto, la red y el código de líneas de PDF de Librarius, que tiene su propio repositorio público (`alfabeto.py`, `modelo.py`, `pdf_lineas.py`, `licencias.py`, `metadatos_modelo.py` y `corpus/comun.py`): se coloca dentro de la carpeta `ia/` de Librarius, como `ia/versus/`. Las rutas de los datos se leen de variables de entorno (`LIBRARIUS_DATOS`, `FOTOS_OBJETOS`). Los nombres D y EL del código son los de los entrenamientos internos; las versiones publicadas llevan nombre con V.
 
 ## Licencia
 [Licencia de Código Fuente y Modelos de Mini Cookies 1.2](LICENSE.md). El código se puede leer y estudiar; **los modelos solo se pueden usar dentro de las herramientas de minicookies.net**. Para pedir un permiso: [minicookies.net/contacto](https://www.minicookies.net/contacto).
@@ -29,4 +29,4 @@ Versus usa el alfabeto, la red y el código de líneas de PDF de Librarius (su r
 - Small U-Net, 508,577 parameters, trained from scratch on digital PDF pages with exact line boxes, rendered at several scales, rotated, slanted and with simulated scanner defects, dark backgrounds and text over photos.
 - The page reader straightens each line, reads it with Librarius, decides the page orientation by vote and orders the reading by columns (X-Y cut).
 - Character error rate on 40 real scanned Wikisource pages (with Librarius Phone V4): 5.76 %.
-- Depends on the Librarius (su repositorio público) code. License: [Mini Cookies Source Code and Models License 1.2](LICENSE.md) (source-available).
+- Depends on the Librarius code (its own public repository). License: [Mini Cookies Source Code and Models License 1.2](LICENSE.md) (source-available).
