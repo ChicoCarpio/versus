@@ -8,6 +8,7 @@ Versión en el sitio: **Versus Phone V3** (unos 2 MB). El archivo del modelo no 
 - **Detector** (`modelo_versus.py`): U-Net pequeña de 508.577 parámetros, entrenada desde cero, sin pesos de terceros. Entra una página en gris y sale un mapa de la banda central de cada línea, a media resolución. Cada mancha es una línea, y su eje da el ángulo, sin límite de inclinación.
 - **Lector de página** (`leer_pagina.py`): recorta cada línea enderezada y la lee con Librarius; decide la orientación de la página (0°, 90°, 180° o 270°) por votación, la endereza, vuelve a detectar y ordena la lectura por columnas (corte X-Y). Una línea de letra clara sobre fondo oscuro se invierte antes de leerla.
 - **Entrenamiento** (`entrenar-versus.py`, `paginas.py`, `preparar-paginas.py`): páginas de PDF digitales con las cajas exactas de sus líneas, dibujadas al vuelo a varias escalas, giradas 90°, 180° o 270°, inclinadas hasta 15° y con defectos de escáner simulados. En un 35 % de los ejemplos cambia la polaridad (página oscura, o franjas, recuadros y columnas oscuras), y en otro 25 % la letra va sobre una foto.
+- La versión publicada usó además material con licencia CC BY-SA, que figura en los [créditos del sitio](https://www.minicookies.net/creditos); la próxima se entrena sin él.
 - Las páginas y las fotos no se publican en este repositorio.
 
 ## Resultados
@@ -19,6 +20,10 @@ Versus usa el alfabeto, la red y el código de líneas de PDF de Librarius, que 
 ## Licencia
 [Licencia de Código Fuente y Modelos de Mini Cookies 1.2](LICENSE.md). El código se puede leer y estudiar; **los modelos solo se pueden usar dentro de las herramientas de minicookies.net**. Para pedir un permiso: [minicookies.net/contacto](https://www.minicookies.net/contacto).
 
+La licencia es la misma del sitio; sus menciones a `vendor/` y `creditos.html` se refieren al repositorio [MiniCookies-Home](https://github.com/ChicoCarpio/MiniCookies-Home) y a los [créditos del sitio](https://www.minicookies.net/creditos). Este repositorio no incluye código de terceros: las librerías que usa (PyTorch, ONNX y otras) se instalan aparte, cada una con su licencia.
+
+Este repositorio no acepta contribuciones: los *pull requests* se cierran sin revisarlos. Para avisar de un error o pedir un permiso: [minicookies.net/contacto](https://www.minicookies.net/contacto).
+
 © 2026 Daniels Torres Solano (Mini Cookies). Todos los derechos reservados.
 
 ---
@@ -27,6 +32,9 @@ Versus usa el alfabeto, la red y el código de líneas de PDF de Librarius, que 
 **Versus** finds the text lines of a page, with their slant, so **Librarius** can read them. It is part of Mini Cookies' text recognition (OCR) and runs fully inside the browser. Version on the site: **Versus Phone V3** (the model file is not in this repository for now).
 
 - Small U-Net, 508,577 parameters, trained from scratch on digital PDF pages with exact line boxes, rendered at several scales, rotated, slanted and with simulated scanner defects, dark backgrounds and text over photos.
+- The published version also used CC BY-SA material, listed in the [site credits](https://www.minicookies.net/en/creditos); the next one is trained without it.
 - The page reader straightens each line, reads it with Librarius, decides the page orientation by vote and orders the reading by columns (X-Y cut).
 - Character error rate on 40 real scanned Wikisource pages (with Librarius Phone V4): 5.76 %.
 - Depends on the Librarius code (its own public repository). License: [Mini Cookies Source Code and Models License 1.2](LICENSE.md) (source-available).
+- The license is the same as the site's; its references to `vendor/` and `creditos.html` point to the [MiniCookies-Home](https://github.com/ChicoCarpio/MiniCookies-Home) repository and the [site credits](https://www.minicookies.net/en/creditos). This repository includes no third-party code: the libraries it uses (PyTorch, ONNX and others) are installed separately, each under its own license.
+- This repository does not accept contributions: pull requests are closed without review. To report a bug or ask for a permission: [minicookies.net/contacto](https://www.minicookies.net/en/contacto).
