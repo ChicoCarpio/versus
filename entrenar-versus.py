@@ -23,15 +23,15 @@ from paginas import Paginas, muestra  # noqa: E402
 
 
 class Lotes(IterableDataset):
-    def __init__(self, lote, semilla, lado, p_grande=0.0, p_pol=0.0, p_foto=0.0):
-        self.lote, self.semilla, self.lado, self.p_grande, self.p_pol, self.p_foto = lote, semilla, lado, p_grande, p_pol, p_foto
+    def __init__(self, lote, semilla, lado, p_grande=0.0, p_pol=0.0, p_foto=0.0, p_real=0.0):
+        self.lote, self.semilla, self.lado, self.p_grande, self.p_pol, self.p_foto, self.p_real = lote, semilla, lado, p_grande, p_pol, p_foto, p_real
 
     def __iter__(self):
         info = torch.utils.data.get_worker_info()
         rng = np.random.default_rng([self.semilla, info.id if info else 0])
         paginas = Paginas('entrenamiento')
         while True:
-            ims, ms = zip(*(muestra(paginas, rng, self.lado, p_grande=self.p_grande, p_pol=self.p_pol, p_foto=self.p_foto) for _ in range(self.lote)))
+            ims, ms = zip(*(muestra(paginas, rng, self.lado, p_grande=self.p_grande, p_pol=self.p_pol, p_foto=self.p_foto, p_real=self.p_real) for _ in range(self.lote)))
             yield torch.from_numpy(np.stack(ims)[:, None]), torch.from_numpy(np.stack(ms)[:, None])
 
 
@@ -69,6 +69,7 @@ def main():
     p.add_argument('--semilla', type=int, default=99)
     p.add_argument('--p-grande', type=float, default=0.0, help='EL1: parte de las muestras con la página ampliada (letras de título, hasta ~4 veces el tamaño normal)')
     p.add_argument('--p-pol', type=float, default=0.0, help='EL2: parte de las muestras con letra clara sobre fondo oscuro, entera o por regiones (franjas, recuadros, columnas)')
+    p.add_argument('--p-real', type=float, default=0.0, help='Versus Phone V4: parte de las muestras con páginas escaneadas reales con cajas de línea (paginas_reales.py)')
     p.add_argument('--p-foto', type=float, default=0.0, help='EL3: parte de las muestras con la letra sobre una foto (entera o por regiones)')
     p.add_argument('--inicio', default='', help='partir de los pesos de otro entrenamiento (p. ej. D1); el optimizador y el programa empiezan de cero')
     a = p.parse_args()
@@ -107,7 +108,7 @@ def main():
         for _ in range(40):
             ims, ms = zip(*(muestra(pv, rng, a.lado, p_foto=1.0) for _ in range(8)))
             val_foto.append((torch.from_numpy(np.stack(ims)[:, None]), torch.from_numpy(np.stack(ms)[:, None])))
-    cargador = DataLoader(Lotes(a.lote, a.semilla, a.lado, a.p_grande, a.p_pol, a.p_foto), batch_size=None, num_workers=a.procesos, prefetch_factor=4, persistent_workers=True)
+    cargador = DataLoader(Lotes(a.lote, a.semilla, a.lado, a.p_grande, a.p_pol, a.p_foto, a.p_real), batch_size=None, num_workers=a.procesos, prefetch_factor=4, persistent_workers=True)
     registro = open(salida / 'registro.jsonl', 'a', encoding='utf-8')
     mejor, t0, acumulada = -1.0, time.time(), 0.0
     for paso, (im, m) in enumerate(cargador, 1):

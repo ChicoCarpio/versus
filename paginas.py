@@ -205,7 +205,7 @@ def sobre_foto(imagen, cajas, rng):
     return salida
 
 
-def muestra(paginas, rng, lado=512, lado_largo=(700, 1500), p_grande=0.0, lado_largo_grande=(1500, 4500), p_pol=0.0, p_foto=0.0):
+def muestra(paginas, rng, lado=512, lado_largo=(700, 1500), p_grande=0.0, lado_largo_grande=(1500, 4500), p_pol=0.0, p_foto=0.0, p_real=0.0):
     """(imagen uint8 lado x lado, máscara uint8 lado/2 x lado/2 con 0 o 1).
     p_pol (EL2): parte de las muestras con la polaridad cambiada (página oscura entera o regiones invertidas; ver polaridad_mixta).
     p_grande (EL1): parte de las muestras tomadas con la página muy ampliada, para que el detector vea letras de títulos (hasta ~4 veces el tamaño normal);
@@ -214,7 +214,11 @@ def muestra(paginas, rng, lado=512, lado_largo=(700, 1500), p_grande=0.0, lado_l
     if p_grande > 0 and rng.random() < p_grande:
         lado_largo = lado_largo_grande
     largo = int(np.exp(rng.uniform(np.log(lado_largo[0]), np.log(lado_largo[1]))))
-    imagen, cajas = paginas.dibujar(rec, largo)
+    if p_real > 0 and rng.random() < p_real:                         # Versus Phone V4: página escaneada real con cajas de línea (paginas_reales.py)
+        from paginas_reales import pagina_real
+        imagen, cajas = pagina_real(rng, largo)
+    else:
+        imagen, cajas = paginas.dibujar(rec, largo)
     if p_pol > 0 and rng.random() < p_pol:                           # EL2: parte de las muestras con letra clara sobre oscuro, entera o por regiones (0 = como EL1)
         imagen = polaridad_mixta(imagen, cajas, rng)
     elif p_foto > 0 and rng.random() < p_foto:                       # EL3: letra sobre foto, entera o por regiones (0 = como EL2)
