@@ -8,7 +8,7 @@ Versión en el sitio: **Versus Phone V3** (unos 2 MB). El archivo del modelo no 
 - **Detector** (`modelo_versus.py`): U-Net pequeña de 508.577 parámetros, entrenada desde cero, sin pesos de terceros. Entra una página en gris y sale un mapa de la banda central de cada línea, a media resolución. Cada mancha es una línea, y su eje da el ángulo, sin límite de inclinación.
 - **Lector de página** (`leer_pagina.py`): recorta cada línea enderezada y la lee con Librarius; decide la orientación de la página (0°, 90°, 180° o 270°) por votación, la endereza, vuelve a detectar y ordena la lectura por columnas (corte X-Y). Una línea de letra clara sobre fondo oscuro se invierte antes de leerla.
 - **Entrenamiento** (`entrenar-versus.py`, `paginas.py`, `preparar-paginas.py`): páginas de PDF digitales con las cajas exactas de sus líneas, dibujadas al vuelo a varias escalas, giradas 90°, 180° o 270°, inclinadas hasta 15° y con defectos de escáner simulados. En un 35 % de los ejemplos cambia la polaridad (página oscura, o franjas, recuadros y columnas oscuras), y en otro 25 % la letra va sobre una foto.
-- La versión publicada usó además material con licencia CC BY-SA, que figura en los [créditos del sitio](https://www.minicookies.net/creditos); la próxima se entrena sin él.
+- Las fuentes y sus licencias están en los [créditos del sitio](https://www.minicookies.net/creditos).
 - Las páginas y las fotos no se publican en este repositorio.
 
 ## Resultados
@@ -32,7 +32,7 @@ Este repositorio no acepta contribuciones: los *pull requests* se cierran sin re
 **Versus** finds the text lines of a page, with their slant, so **Librarius** can read them. It is part of Mini Cookies' text recognition (OCR) and runs fully inside the browser. Version on the site: **Versus Phone V3** (the model file is not in this repository for now).
 
 - Small U-Net, 508,577 parameters, trained from scratch on digital PDF pages with exact line boxes, rendered at several scales, rotated, slanted and with simulated scanner defects, dark backgrounds and text over photos.
-- The published version also used CC BY-SA material, listed in the [site credits](https://www.minicookies.net/en/creditos); the next one is trained without it.
+- Sources and licenses are in the [site credits](https://www.minicookies.net/en/creditos).
 - The page reader straightens each line, reads it with Librarius, decides the page orientation by vote and orders the reading by columns (X-Y cut).
 - Character error rate (with Librarius Phone V5): 4.23 % on 300 scanned Latin-script pages; Cyrillic, with Librarius Phone C V2: 8.32 % on 111 pages.
 - Depends on the Librarius code (its own public repository). License: [Mini Cookies Source Code and Models License 1.3](LICENSE.md) (source-available).
