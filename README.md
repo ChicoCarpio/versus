@@ -12,7 +12,23 @@ Versión en el sitio: **Versus Phone V4**. El modelo está en [`modelo/versus-ph
 - Las páginas y las fotos no se publican en este repositorio.
 
 ## Resultados
-Tasa de error por carácter del OCR del sitio (Versus Phone V4 con Librarius Phone V5), en 300 páginas escaneadas en idiomas latinos: 4,20 % (4,23 % con Versus Phone V3). En el cirílico, con Librarius Phone C V2, 7,29 % en 111 páginas (8,32 % con V3). Con texto impreso sobre una foto, 12,38 % en 40 páginas (13,07 % con V3).
+Tasa de error por carácter del OCR del sitio (menos es mejor) con Versus Phone V4 y con nuestra versión anterior, Versus Phone V3, en páginas que nunca se usaron para entrenar. El lector es Librarius Phone V5 (latinos), Phone E V3 (europeos), Phone O V3 (chino, japonés y coreano) y Phone C V2 (cirílico):
+
+| Condición | Páginas | Versus Phone V3 | Versus Phone V4 |
+|---|---|---|---|
+| Idiomas latinos, escaneos | 300 | 4,23 % | **4,20 %** |
+| Texto impreso sobre una foto | 40 | 13,07 % | **12,38 %** |
+| Texto sobre una foto aclarada | 40 | 5,82 % | **5,56 %** |
+| Texto sobre un degradado | 40 | 4,62 % | **4,56 %** |
+| Página oscura con letra clara | 60 | **2,04 %** | 2,06 % |
+| Franja oscura dentro de una página clara | 60 | 2,49 % | **1,96 %** |
+| Recuadro oscuro | 60 | 2,57 % | **2,48 %** |
+| Columna oscura | 60 | 3,50 % | **2,94 %** |
+| Europeos (Librarius Phone E V3) | 402 | 5,07 % | **4,93 %** |
+| Chino, japonés y coreano (Librarius Phone O V3) | 42 | 4,18 % | **4,02 %** |
+| Cirílico (Librarius Phone C V2) | 111 | 8,32 % | **7,29 %** |
+
+Además, en 150 páginas modernas con defectos de foto con celular: 18,47 % con V4 y 18,61 % con V3.
 
 ## Dependencia de Librarius
 Versus usa el alfabeto, la red y el código de líneas de PDF de Librarius, que tiene su propio repositorio público (`alfabeto.py`, `modelo.py`, `pdf_lineas.py`, `licencias.py`, `metadatos_modelo.py` y `corpus/comun.py`): se coloca dentro de la carpeta `ia/` de Librarius, como `ia/versus/`. Las rutas de los datos se leen de variables de entorno (`LIBRARIUS_DATOS`, `FOTOS_OBJETOS`). Los nombres D y EL del código son los de los entrenamientos internos; las versiones publicadas llevan nombre con V.
@@ -34,7 +50,7 @@ Este repositorio no acepta contribuciones: los *pull requests* se cierran sin re
 - Small U-Net, 508,577 parameters, trained from scratch on digital PDF pages with exact line boxes, rendered at several scales, rotated, slanted and with simulated scanner defects, dark backgrounds and text over photos; Versus Phone V4 also learned from 770 scanned pages of 89 public domain works published up to 1870, whose lines were marked by our own models, and its weights are the average of two of our own training runs.
 - Sources and licenses are in the [site credits](https://www.minicookies.net/en/creditos).
 - The page reader straightens each line, reads it with Librarius, decides the page orientation by vote and orders the reading by columns (X-Y cut).
-- Character error rate (with Librarius Phone V5): 4.20 % on 300 scanned Latin-script pages (4.23 % with Versus Phone V3); Cyrillic, with Librarius Phone C V2: 7.29 % on 111 pages (8.32 % with V3). Text printed over a photo: 12.38 % on 40 pages (13.07 % with V3).
+- Character error rate of the site's OCR (lower is better), Versus Phone V4 against our previous version, Versus Phone V3, on pages never used for training (readers: Librarius Phone V5, Phone E V3, Phone O V3 and Phone C V2): scanned Latin-script pages (300) 4.23 % → **4.20 %**; text printed over a photo (40) 13.07 % → **12.38 %**; over a lightened photo (40) 5.82 % → **5.56 %**; over a gradient (40) 4.62 % → **4.56 %**; dark page with light text (60) **2.04 %** → 2.06 %; dark band (60) 2.49 % → **1.96 %**; dark box (60) 2.57 % → **2.48 %**; dark column (60) 3.50 % → **2.94 %**; European languages (402) 5.07 % → **4.93 %**; Chinese, Japanese and Korean (42) 4.18 % → **4.02 %**; Cyrillic (111) 8.32 % → **7.29 %**. On 150 modern pages with phone-camera defects: 18.47 % with V4 and 18.61 % with V3.
 - Depends on the Librarius code (its own public repository). License: [Mini Cookies Source Code and Models License 1.3](LICENSE.md) (source-available).
 - The license is the same as the site's; its references to `vendor/` and `creditos.html` point to the [MiniCookies-Home](https://github.com/ChicoCarpio/MiniCookies-Home) repository and the [site credits](https://www.minicookies.net/en/creditos). This repository includes no third-party code: the libraries it uses (PyTorch, ONNX and others) are installed separately, each under its own license.
 - This repository does not accept contributions: pull requests are closed without review. To report a bug or ask for a permission: [minicookies.net/contacto](https://www.minicookies.net/en/contacto).
